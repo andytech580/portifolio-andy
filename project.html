@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Professional Profile | Futuristic Design</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-cyan: #00f5ff;
+      --primary-purple: #8b5cf6;
+      --primary-pink: #ec4899;
+      --dark-bg: #0a0a0f;
+      --card-bg: rgba(15, 15, 25, 0.8);
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--dark-bg);
+      color: #e5e7eb;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Background */
+    .cyber-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: 
+        radial-gradient(ellipse at 20% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(0, 245, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(236, 72, 153, 0.05) 0%, transparent 70%);
+    }
+
+    .grid-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background-image: 
+        linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+      100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+    }
+
+    /* Floating Particles */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--primary-cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--primary-cyan), 0 0 20px var(--primary-cyan);
+      animation: float 15s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Glowing Orb */
+    .glow-orb {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.3;
+      z-index: -1;
+      animation: orbFloat 10s ease-in-out infinite;
+    }
+
+    .glow-orb.purple {
+      background: var(--primary-purple);
+      top: 10%;
+      left: 10%;
+    }
+
+    .glow-orb.cyan {
+      background: var(--primary-cyan);
+      bottom: 10%;
+      right: 10%;
+      animation-delay: -5s;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -30px) scale(1.1); }
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Profile Card */
+    .profile-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 245, 255, 0.2);
+      box-shadow: 
+        0 0 60px rgba(0, 245, 255, 0.1),
+        0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(20px);
+      animation: cardGlow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes cardGlow {
+      0% { box-shadow: 0 0 60px rgba(0, 245, 255, 0.1), 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+      100% { box-shadow: 0 0 80px rgba(139, 92, 246, 0.15), 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(0, 245, 255, 0.1) 100%);
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(0, 245, 255, 0.2);
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--primary-cyan), var(--primary-purple), var(--primary-pink), transparent);
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff 0%, var(--primary-cyan) 50%, var(--primary-purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 40px rgba(0, 245, 255, 0.5);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.1em;
+    }
+
+    .subtitle {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem;
+      color: rgba(229, 231, 235, 0.8);
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* Content */
+    .content {
+      padding: 2.5rem;
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.25rem;
+      color: var(--primary-cyan);
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .section-title::before {
+      content: '//';
+      color: var(--primary-purple);
+      margin-right: 0.5rem;
+      font-weight: 700;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary-cyan), var(--primary-purple), transparent);
+    }
+
+    /* Paragraphs */
+    .content p {
+      line-height: 1.8;
+      color: rgba(229, 231, 235, 0.85);
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    /* Skills */
+    .skills-section {
+      margin-top: 1.5rem;
+    }
+
+    .skills-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.95rem;
+      color: rgba(229, 231, 235, 0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 0.75rem;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .skill {
+      position: relative;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(0, 245, 255, 0.1) 100%);
+      color: var(--primary-cyan);
+      padding: 0.75rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid rgba(0, 245, 255, 0.3);
+      transition: all 0.3s ease;
+      overflow: hidden;
+      font-family: 'Rajdhani', sans-serif;
+      letter-spacing: 0.05em;
+    }
+
+    .skill::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .skill:hover {
+      transform: translateY(-3px) scale(1.05);
+      border-color: var(--primary-cyan);
+      box-shadow: 
+        0 0 20px rgba(0, 245, 255, 0.3),
+        0 10px 20px -5px rgba(0, 0, 0, 0.3);
+      color: #ffffff;
+    }
+
+    .skill:hover::before {
+      left: 100%;
+    }
+
+    /* Highlight Box */
+    .highlight {
+      position: relative;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(0, 245, 255, 0.05) 100%);
+      border-left: 3px solid var(--primary-cyan);
+      padding: 1.5rem;
+      border-radius: 0 16px 16px 0;
+      margin-top: 1.5rem;
+      overflow: hidden;
+    }
+
+    .highlight::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--primary-cyan), transparent);
+    }
+
+    .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary-purple));
+    }
+
+    .highlight p {
+      margin: 0;
+      color: rgba(229, 231, 235, 0.9);
+      font-style: italic;
+    }
+
+    /* Embed Container */
+    .embed-container {
+      margin-top: 1.5rem;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 245, 255, 0.2);
+      background: rgba(0, 0, 0, 0.3);
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .embed-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-purple), var(--primary-cyan), var(--primary-pink));
+      z-index: 10;
+    }
+
+    .embed-header {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(0, 245, 255, 0.1);
+    }
+
+    .embed-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .embed-dot.red { background: #ff5f56; }
+    .embed-dot.yellow { background: #ffbd2e; }
+    .embed-dot.green { background: #27ca40; }
+
+    .embed-url {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: rgba(229, 231, 235, 0.6);
+      font-family: 'Courier New', monospace;
+    }
+
+    iframe {
+      width: 100%;
+      height: 450px;
+      border: none;
+      background: #0f172a;
+    }
+
+    .fallback {
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(0, 245, 255, 0.05) 100%);
+      border-top: 1px solid rgba(0, 245, 255, 0.1);
+    }
+
+    .fallback p {
+      margin-bottom: 1rem;
+      color: rgba(229, 231, 235, 0.7);
+    }
+
+    .cyber-btn {
+      position: relative;
+      display: inline-block;
+      padding: 1rem 2rem;
+      background: transparent;
+      color: var(--primary-cyan);
+      text-decoration: none;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 2px solid var(--primary-cyan);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .cyber-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--primary-cyan), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .cyber-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: var(--primary-cyan);
+      transition: width 0.3s ease;
+      z-index: -1;
+    }
+
+    .cyber-btn:hover {
+      color: #0a0a0f;
+      box-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+    }
+
+    .cyber-btn:hover::before {
+      left: 100%;
+    }
+
+    .cyber-btn:hover::after {
+      width: 100%;
+    }
+
+    /* Back Button */
+    .back-btn-container {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .back-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2.5rem;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(0, 245, 255, 0.1) 100%);
+      color: var(--primary-cyan);
+      text-decoration: none;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(0, 245, 255, 0.3);
+      border-radius: 999px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: radial-gradient(circle, rgba(0, 245, 255, 0.3) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      transition: width 0.5s ease, height 0.5s ease;
+    }
+
+    .back-btn:hover {
+      transform: scale(1.05);
+      border-color: var(--primary-cyan);
+      box-shadow: 0 0 30px rgba(0, 245, 255, 0.3);
+    }
+
+    .back-btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .back-btn svg {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .back-btn:hover svg {
+      transform: translateX(-5px);
+    }
+
+    /* Status Bar */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      background: rgba(0, 0, 0, 0.3);
+      border-top: 1px solid rgba(0, 245, 255, 0.1);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.85rem;
+      color: rgba(229, 231, 235, 0.5);
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #22c55e;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .main-container {
+        padding: 1rem 0.75rem 2rem;
+      }
+
+      .header {
+        padding: 2rem 1.5rem;
+      }
+
+      .header h1 {
+        font-size: 1.75rem;
+      }
+
+      .subtitle {
+        font-size: 0.9rem;
+      }
+
+      .content {
+        padding: 1.5rem;
+      }
+
+      .section-title {
+        font-size: 1rem;
+      }
+
+      .skill {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+      }
+
+      iframe {
+        height: 350px;
+      }
+
+      .status-bar {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+      }
+    }
+
+    /* Scanline Effect */
+    .scanlines {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1) 0px,
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+      opacity: 0.1;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Animated Background -->
+  <div class="cyber-bg"></div>
+  <div class="grid-overlay"></div>
+  <div class="glow-orb purple"></div>
+  <div class="glow-orb cyan"></div>
+  <div class="scanlines"></div>
+
+  <!-- Floating Particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Main Content -->
+  <div class="main-container">
+    <div class="profile-card">
+      <!-- Header -->
+      <div class="header">
+        <h1>PROJECTS</h1>
+        <div class="subtitle">
+          Reliable Problem Solver • Web Development • High Work Ethic
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="content">
+        <!-- Projects Summary -->
+        <div class="mb-8">
+          <h2 class="section-title">Projects Summary</h2>
+          <p class="mt-4">
+            All projects are built from scratch, demonstrating my ability to solve complex challenges 
+            and deliver robust solutions. Every line of code represents my commitment to excellence 
+            and passion for innovative technology.
+          </p>
+        </div>
+
+        <!-- More Projects -->
+        <div class="mb-8">
+          <h2 class="section-title">More Projects</h2>
+          
+          <div class="skills-section mt-4">
+            <div class="skills-label">Primary Focus</div>
+            <div class="skills">
+              <span class="skill">WhatsApp Bot</span>
+              <span class="skill">Vita Care App</span>
+              <span class="skill">Strataforce Website</span>
+            </div>
+          </div>
+
+          <div class="skills-section">
+            <div class="skills-label">Additional Experience</div>
+            <div class="skills">
+              <span class="skill">Node.js</span>
+              <span class="skill">Python</span>
+              <span class="skill">Java</span>
+              <span class="skill">C#</span>
+              <span class="skill">SQL</span>
+              <span class="skill">React Native</span>
+              <span class="skill">Flutter</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why Andrew -->
+        <div class="mb-8">
+          <h2 class="section-title">Why Andrew</h2>
+          <div class="highlight">
+            <p>
+              I align strongly with Andrew's focus on opportunity, growth, and
+              real-world impact. Below is the platform where I aim to apply my skills
+              and contribute value to innovative projects that shape the future.
+            </p>
+          </div>
+        </div>
+
+        <!-- Strataforce Platform -->
+        <div class="mb-8">
+          <h2 class="section-title">Strataforce Platform</h2>
+          <div class="embed-container">
+            <div class="embed-header">
+              <div class="embed-dot red"></div>
+              <div class="embed-dot yellow"></div>
+              <div class="embed-dot green"></div>
+              <div class="embed-url">https://strataforce.onrender.com</div>
+            </div>
+            <iframe
+              src="https://strataforce.onrender.com"
+              title="Strataforce Website"
+              loading="lazy">
+            </iframe>
+
+            <div class="fallback">
+              <p>If the embedded view is unavailable, open the platform directly.</p>
+              <a href="https://strataforce.onrender.com" target="_blank" class="cyber-btn">
+                Open Strataforce
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Career Objective -->
+        <div>
+          <h2 class="section-title">Career Objective</h2>
+          <div class="mt-4">
+            <p style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+              IGNITING THE FUTURE TECHNOLOGY
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <div class="status-item">
+          <div class="status-dot"></div>
+          <span>SYSTEM ONLINE</span>
+        </div>
+        <div class="status-item">
+          <span>VERSION 2.0.1</span>
+        </div>
+        <div class="status-item">
+          <span>SECURE CONNECTION</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="back-btn-container">
+      <a href="index.html" target="_blank" class="back-btn">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        Back to Home
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Create floating particles
+    function createParticles() {
+      const container = document.getElementById('particles');
+      const particleCount = 30;
+
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 15 + 's';
+        particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        
+        const colors = ['#00f5ff', '#8b5cf6', '#ec4899'];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.background = randomColor;
+        particle.style.boxShadow = `0 0 10px ${randomColor}, 0 0 20px ${randomColor}`;
+        
+        container.appendChild(particle);
+      }
+    }
+
+    // Mouse trail effect
+    function createMouseTrail() {
+      document.addEventListener('mousemove', (e) => {
+        const trail = document.createElement('div');
+        trail.style.cssText = `
+          position: fixed;
+          width: 6px;
+          height: 6px;
+          background: rgba(0, 245, 255, 0.8);
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: 9998;
+          left: ${e.clientX}px;
+          top: ${e.clientY}px;
+          box-shadow: 0 0 10px rgba(0, 245, 255, 0.8);
+          transition: all 0.5s ease;
+        `;
+        document.body.appendChild(trail);
+
+        setTimeout(() => {
+          trail.style.opacity = '0';
+          trail.style.transform = 'scale(0)';
+        }, 100);
+
+        setTimeout(() => {
+          trail.remove();
+        }, 600);
+      });
+    }
+
+    // Glitch effect on hover for title
+    function addGlitchEffect() {
+      const title = document.querySelector('.header h1');
+      
+      title.addEventListener('mouseenter', () => {
+        title.style.textShadow = `
+          2px 2px 0 #ff00ff,
+          -2px -2px 0 #00ffff
+        `;
+      });
+
+      title.addEventListener('mouseleave', () => {
+        title.style.textShadow = '0 0 40px rgba(0, 245, 255, 0.5)';
+      });
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      createParticles();
+      createMouseTrail();
+      addGlitchEffect();
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
